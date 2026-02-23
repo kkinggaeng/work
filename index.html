@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>낑갱 루틴 로그</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <div class="brand__mark">⚡</div>
+        <div class="brand__text">
+          <div class="brand__title">낑갱 루틴 로그</div>
+          <div class="brand__sub">기록은 나를 평가하지 않는다. 오늘을 증명할 뿐.</div>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <button class="iconbtn" id="btnQuickAdd" title="빠른 등록">＋</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- HOME -->
+    <section class="screen is-active" id="screen-home">
+      <div class="hero">
+        <div class="hero__left">
+          <div class="hero__kpi">
+            <div class="kpi">
+              <div class="kpi__label">오늘 운동</div>
+              <div class="kpi__value" id="kpiTodayWorkout">0분</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi__label">오늘 단백질</div>
+              <div class="kpi__value" id="kpiTodayProtein">0g</div>
+            </div>
+          </div>
+          <div class="hero__meta" id="todayLabel"></div>
+        </div>
+
+        <div class="hero__right">
+          <button class="btn primary" id="btnAddWorkout">운동 기록</button>
+          <button class="btn" id="btnAddMeal">식사</button>
+          <button class="btn" id="btnAddProtein">단백질</button>
+          <button class="btn" id="btnAddDrink">음료</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2>운동</h2>
+          <div class="hint">4개 고정 + 출처 태그</div>
+        </div>
+        <div class="chips" id="homeWorkoutChips"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2>섭취</h2>
+          <div class="hint">식사는 메모만 / 단백질은 g</div>
+        </div>
+        <div class="grid2">
+          <div class="miniCard">
+            <div class="miniCard__title">단백질 빠른칩</div>
+            <div class="chips" id="homeProteinChips"></div>
+          </div>
+          <div class="miniCard">
+            <div class="miniCard__title">음료 빠른칩</div>
+            <div class="chips" id="homeDrinkChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2>오늘 내역</h2>
+          <div class="hint">길게 눌러 삭제</div>
+        </div>
+        <div class="timeline" id="timelineToday"></div>
+      </div>
+    </section>
+
+    <!-- MONTH -->
+    <section class="screen" id="screen-month">
+      <div class="card">
+        <div class="card__head">
+          <h2>월별</h2>
+          <div class="hint">한 달 기록 쌓이는 느낌</div>
+        </div>
+
+        <div class="monthNav">
+          <button class="btn" id="btnPrevMonth">←</button>
+          <div class="pill" id="monthTitle"></div>
+          <button class="btn" id="btnNextMonth">→</button>
+        </div>
+
+        <div class="kpiRow">
+          <div class="kpi kpi--dark">
+            <div class="kpi__label">총 운동시간</div>
+            <div class="kpi__value" id="kpiMonthMinutes">0분</div>
+          </div>
+          <div class="kpi kpi--dark">
+            <div class="kpi__label">운동일수(≥5분)</div>
+            <div class="kpi__value" id="kpiMonthDays">0일</div>
+          </div>
+          <div class="kpi kpi--dark">
+            <div class="kpi__label">단백질 합계</div>
+            <div class="kpi__value" id="kpiMonthProtein">0g</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2>월 내역</h2>
+          <div class="hint">시간순</div>
+        </div>
+        <div class="timeline" id="timelineMonth"></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="screen" id="screen-stats">
+      <div class="card">
+        <div class="card__head">
+          <h2>통계</h2>
+          <div class="hint">통통 막대 + 간단</div>
+        </div>
+
+        <div class="toggle">
+          <button class="toggle__btn is-active" data-stat="workout">운동(이번달)</button>
+          <button class="toggle__btn" data-stat="protein">단백질(최근 14일)</button>
+        </div>
+
+        <div class="chartWrap">
+          <div class="chartTitle" id="chartTitle">운동 타입별 누적(분)</div>
+          <div class="barchart" id="barChart"></div>
+          <div class="chartLegend" id="chartLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="screen-settings">
+      <div class="card">
+        <div class="card__head">
+          <h2>설정</h2>
+          <div class="hint">데이터는 이 기기 브라우저에 저장</div>
+        </div>
+
+        <div class="row wrap">
+          <button class="btn danger" id="btnWipeAll">전체 초기화</button>
+          <button class="btn" id="btnExport">내보내기(JSON)</button>
+          <label class="btn file">
+            가져오기(JSON)
+            <input type="file" id="fileImport" accept="application/json" />
+          </label>
+        </div>
+
+        <div class="muted" id="storageInfo"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Tabs -->
+    <nav class="bottomTabs" aria-label="하단 탭">
+      <button class="bottomTab is-active" data-screen="home">홈</button>
+      <button class="bottomTab" data-screen="month">월별</button>
+      <button class="bottomTab" data-screen="stats">통계</button>
+      <button class="bottomTab" data-screen="settings">설정</button>
+    </nav>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true">
+      <div class="modal__head">
+        <div class="modal__title" id="modalTitle">기록</div>
+        <button class="iconbtn" id="btnModalClose" aria-label="닫기">✕</button>
+      </div>
+
+      <form id="entryForm" class="form">
+        <div class="field">
+          <label>날짜</label>
+          <input type="date" id="fDate" required />
+        </div>
+
+        <div class="field">
+          <label>시간</label>
+          <input type="time" id="fTime" required />
+        </div>
+
+        <!-- workout fields -->
+        <div class="field is-hidden" id="blockWorkoutType">
+          <label>운동 종류</label>
+          <div class="chips" id="fWorkoutTypes"></div>
+        </div>
+
+        <div class="field is-hidden" id="blockMinutes">
+          <label>시간(분)</label>
+          <div class="chips" id="fMinuteChips"></div>
+          <input type="number" id="fMinutes" min="1" step="1" inputmode="numeric" placeholder="직접 입력(선택)" />
+        </div>
+
+        <div class="field is-hidden" id="blockIntensity">
+          <label>강도</label>
+          <div class="chips" id="fIntensityChips"></div>
+        </div>
+
+        <div class="field is-hidden" id="blockSource">
+          <label>출처(선택)</label>
+          <div class="chips" id="fSourceChips"></div>
+        </div>
+
+        <div class="field is-hidden" id="blockStrengthMemo">
+          <label>근력 빠른 메모(선택)</label>
+          <div class="chips" id="fStrengthMemoChips"></div>
+        </div>
+
+        <!-- protein fields -->
+        <div class="field is-hidden" id="blockProteinChips">
+          <label>단백질 빠른칩</label>
+          <div class="chips" id="fProteinChips"></div>
+        </div>
+
+        <div class="field is-hidden" id="blockProteinGrams">
+          <label>단백질(g)</label>
+          <input type="number" id="fProteinGrams" min="1" step="1" inputmode="numeric" placeholder="예: 20" />
+        </div>
+
+        <!-- drink fields -->
+        <div class="field is-hidden" id="blockDrinkChips">
+          <label>음료</label>
+          <div class="chips" id="fDrinkChips"></div>
+        </div>
+
+        <!-- meal fields -->
+        <div class="field is-hidden" id="blockMealChips">
+          <label>식사</label>
+          <div class="chips" id="fMealChips"></div>
+        </div>
+
+        <div class="field">
+          <label>메모(선택)</label>
+          <input type="text" id="fNote" placeholder="예: 포케 / 일반식 / 컨디션 / 통증…" />
+        </div>
+
+        <button class="btn primary full" type="submit">저장</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
